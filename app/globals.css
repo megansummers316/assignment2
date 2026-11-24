@@ -15,7 +15,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #60d394;
+    --background: #f2bc3c;
     --foreground: black;
   }
 }
@@ -25,4 +25,84 @@ body {
   color: var(--foreground);
   font-family: "Agrave Pro", sans-serif;
   font-weight: 500;
+}
+
+button, .button {
+ background-color: #60d394;
+ color: #000000;
+ font-weight: 700;
+ border-radius: 0.25rem;
+ padding-top: 0.5rem;
+ padding-bottom: 0.5rem;
+ padding-left: 1rem;
+ padding-right: 1rem;
+ border: none;
+ margin: 0.25rem;
+}
+
+.deleteButton {
+  background-color: #ee6055;
+  color: #000000;
+  font-weight: 700;
+ border-radius: 0.25rem;
+ padding-top: 0.5rem;
+ padding-bottom: 0.5rem;
+ padding-left: 1rem;
+ padding-right: 1rem;
+ border: none;
+ margin: 0.25rem;
+}
+ 
+button:hover {
+ background-color: #aaf683;
+ cursor: pointer;
+}
+
+input, textarea {
+ border: 1px solid;
+ border-color: #ffd97d;
+ width: 450px;
+ border-radius: 0.25rem;
+}
+ 
+input.focus textarea.focus  {
+ box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.5);
+}
+ 
+textarea, .rte {
+ height: 300px;
+}
+ 
+label {
+ width: 200px;
+ display: block;
+}
+ 
+fieldset {
+ margin-bottom: 10px;
+}
+
+.card {
+ padding-left: 1.5rem; 
+ padding-right: 1.5rem; 
+ padding-top: 1rem;   
+ padding-bottom: 1rem; 
+ max-width: 24rem;   
+ border-radius: 0.5rem; 
+ overflow: hidden;   
+ box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+ background-color: #aaf683; 
+ margin: 1rem;     
+}
+
+.error {
+  color: firebrick;
+  font-weight: bold;
+  margin-left: 15px;
+}
+
+.success {
+  color: green;
+  font-weight: bold;
+  margin-left: 15px;
 }
