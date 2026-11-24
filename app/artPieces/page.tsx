@@ -13,7 +13,7 @@ export default async function ArtPieces() {
     return (
         <main>
             <h1>Art Pieces</h1>
-            <Link href={"/exercises/create"} className="button">Add an Art Piece</Link>
+            <Link href={"/artPieces/add"} className="button">Add an Art Piece</Link>
             <ul>
                 {artPieces.map((artPiece) => (
                     <li key={artPiece._id} className="card">

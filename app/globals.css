@@ -15,9 +15,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #f2bc3c;
+    --background: #c39a3b;
     --foreground: black;
   }
+}
+
+nav {
+  background-color: #f2bc3c;
+  font-weight: bold;
 }
 
 body {
@@ -69,7 +74,7 @@ button:hover {
 
 input, textarea {
  border: 1px solid;
- border-color: #ffd97d;
+ border-color: #60d394;
  width: 450px;
  border-radius: 0.25rem;
 }
