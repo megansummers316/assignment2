@@ -112,11 +112,11 @@ fieldset {
 .error {
   color: firebrick;
   font-weight: bold;
-  margin-left: 15px;
+  margin: 15px;
 }
 
 .success {
   color: green;
   font-weight: bold;
-  margin-left: 15px;
+  margin: 15px;
 }

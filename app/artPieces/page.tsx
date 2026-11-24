@@ -1,5 +1,6 @@
 import { ArtPiece } from "@/app/types/artPiece";
 import Link from "next/link";
+import EditDeleteButtons from "../components/editDeleteButtons";
 
 export default async function ArtPieces() {
     "use cache";
@@ -21,6 +22,7 @@ export default async function ArtPieces() {
                             <h2>{artPiece.category}</h2>
                             <p>Title: {artPiece.title}</p>
                             <p>Artist: {artPiece.artist}</p>
+                            <EditDeleteButtons id={artPiece._id}></EditDeleteButtons>
                         </Link>
                     </li>
                 ))}

@@ -17,7 +17,6 @@ export default function CreateArtPiece() {
         defaultValues: {
             category: '',
             title: '',
-            //date: ,
             artist: ''
         }
     });
@@ -28,7 +27,6 @@ export default function CreateArtPiece() {
             const payload = {
                 category: data.category,
                 title: data.title,
-                date: data.date,
                 artist: data.artist
             };
             //get server api url from env var
