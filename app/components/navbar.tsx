@@ -6,7 +6,7 @@ export default function Navbar() {
            <h1 className="text-xl font-bold mb-2 md:mb-0">Art Pieces</h1>
            <ul className="flex flex-col md:flex-row md:space-x-4">
                <li><Link href="/" className="hover:text-gray-300">Home</Link></li>
-               <li><Link href="/list" className="hover:text-gray-300">List</Link></li>
+               <li><Link href="/artPieces" className="hover:text-gray-300">List</Link></li>
                <li><Link href="/artPieces/add" className="hover:text-gray-300">Add</Link></li>
            </ul>
        </nav>
