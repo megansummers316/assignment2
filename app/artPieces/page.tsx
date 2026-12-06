@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { ArtPiece } from "@/app/types/artPiece";
 import Link from "next/link";
 import EditDeleteButtons from "../components/editDeleteButtons";
