@@ -3,12 +3,12 @@ import Link from "next/link";
 import EditDeleteButtons from "../components/editDeleteButtons";
 
 export default async function ArtPieces() {
-    "use cache";
-
     //get server api url from env var
     const apiDomain: string = process.env.NEXT_PUBLIC_API_DOMAIN!;
     //call server and fetch data
-    const res: Response = await fetch(`${apiDomain}/artPieces`);
+    const res: Response = await fetch(`${apiDomain}/artPieces`, {
+        cache: 'no-store'
+    });
     //convert response to array of art pieces 
     const artPieces: ArtPiece[] = await res.json();
     return (
@@ -22,8 +22,9 @@ export default async function ArtPieces() {
                             <h2>{artPiece.category}</h2>
                             <p>Title: {artPiece.title}</p>
                             <p>Artist: {artPiece.artist}</p>
-                            <EditDeleteButtons id={artPiece._id}></EditDeleteButtons>
+                            <p>Year: {artPiece.year}</p>
                         </Link>
+                        <EditDeleteButtons id={artPiece._id}></EditDeleteButtons>
                     </li>
                 ))}
             </ul>

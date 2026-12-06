@@ -10,6 +10,7 @@ interface FormData {
     category: string;
     title: string;
     artist: string;
+    year: number;
 }
 
 type Props = {
@@ -18,12 +19,14 @@ type Props = {
 }
 
 export default function EditArtPieceForm({ id, artPiece }: Props) {
+    const router = useRouter();
     //setup react-hook-form, populating default values from exercise prop passed from parent page
     const {register, handleSubmit, formState: { errors, isSubmitSuccessful }} = useForm<FormData>({
         defaultValues: {
             category: artPiece.category,
             title: artPiece.title,
-            artist: artPiece.artist
+            artist: artPiece.artist,
+            year: artPiece.year
         }
     });
 
@@ -32,18 +35,21 @@ export default function EditArtPieceForm({ id, artPiece }: Props) {
             const payload = {
                 category: data.category,
                 title: data.title,
-                artist: data.artist
+                artist: data.artist,
+                year: data.year
             };
             const apiDomain: string = process.env.NEXT_PUBLIC_API_DOMAIN!;
 
-            const res: Response = await fetch(`${apiDomain}/artPieces`, {
+            const res: Response = await fetch(`${apiDomain}/artPieces/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-
+            if (!res.ok) throw new Error("Failed to edit art piece");
             const apiResponse = await res.json();
             console.log(apiResponse);
+            router.push("/artPieces");
+            router.refresh();
         } catch (error: unknown) {
             console.log(error);
         }
@@ -66,6 +72,11 @@ export default function EditArtPieceForm({ id, artPiece }: Props) {
                 <fieldset>
                     <label htmlFor="artist">Artist</label>
                     <input {...register("artist", {required: "Artist is required"})} />
+                    {errors.artist && <span className="error">{errors.artist.message}</span>} 
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="name">Year</label>
+                    <input type="number" {...register("year", { required: "Year is required"})} />
                     {errors.artist && <span className="error">{errors.artist.message}</span>} 
                 </fieldset>
                 <button>Save</button>

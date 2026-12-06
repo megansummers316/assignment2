@@ -41,35 +41,40 @@ h1 {
   font-size: xx-large;
 }
 
-button, .button {
- background-color: #60d394;
- color: #000000;
- font-weight: 700;
- border-radius: 0.25rem;
- padding-top: 0.5rem;
- padding-bottom: 0.5rem;
- padding-left: 1rem;
- padding-right: 1rem;
- border: none;
- margin: 0.25rem;
+.card > a:first-child {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.button {
+  background-color: #60d394;
+  color: #000000;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
 }
 
 .deleteButton {
   background-color: #ee6055;
   color: #000000;
   font-weight: 700;
- border-radius: 0.25rem;
- padding-top: 0.5rem;
- padding-bottom: 0.5rem;
- padding-left: 1rem;
- padding-right: 1rem;
- border: none;
- margin: 0.25rem;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
 }
  
-button:hover {
+.button:hover, .deleteButton:hover {
  background-color: #aaf683;
- cursor: pointer;
 }
 
 input, textarea {

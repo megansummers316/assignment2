@@ -16,7 +16,6 @@ export default async function DeleteArtPiecePage({ params }: { params: { id: str
     //not doing anything other than rendering a page for the form to appear
     return (
         <main>
-            <h1>Art Piece Details</h1>
             <DeleteArtPieceForm id={id} artPiece={artPiece} />
         </main>
     )
